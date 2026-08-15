@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://opentoad.cn/skill-spec/SKILL.md.schema.json",
+  "title": "OpenToad SKILL.md frontmatter",
+  "description": "OpenToad Skill 规范 frontmatter 的机器校验 Schema（v0.1）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "version", "title", "description", "author"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "唯一 ID：小写字母/数字/连字符"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "semver 版本号"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "中文名（商店展示）"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "能力描述（商店与撮合匹配）"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "description": "作者/组织"
+    },
+    "license": {
+      "type": "string",
+      "default": "MIT",
+      "description": "Skill 内容授权协议"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 10,
+      "description": "分类标签"
+    },
+    "entry": {
+      "type": "string",
+      "description": "入口文件相对路径（纯提示词 Skill 可省略）"
+    },
+    "modes": {
+      "type": "array",
+      "items": { "enum": ["standard", "minimal"] },
+      "default": ["standard"],
+      "description": "运行模式"
+    },
+    "trace": {
+      "type": "boolean",
+      "default": false,
+      "description": "是否产生可审计执行轨迹"
+    },
+    "requires": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*@\\d+\\.\\d+\\.\\d+$" },
+      "description": "依赖的 Skill（name@version）"
+    },
+    "created_at": { "type": "string", "format": "date" },
+    "updated_at": { "type": "string", "format": "date" }
+  }
+}
